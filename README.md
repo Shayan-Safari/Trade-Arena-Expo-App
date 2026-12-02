@@ -1,38 +1,62 @@
 # Trade Arena
 
-A mobile app for buying and selling second-hand games in a safe, simulated marketplace. I built it with React Native and Expo as a personal project to teach myself mobile development.
+A mobile marketplace app where gamers can browse, post, filter and save second-hand Xbox and PlayStation game listings. I built it with React Native and Expo as a personal project to teach myself mobile development.
 
 **[Try the live demo on Expo Snack](https://snack.expo.dev/@shayan_safar/trade-arena)**: run it in your browser, or scan the QR code with the Expo Go app to try it on your phone.
 
-**Built with:** React Native · Expo · JavaScript
+**Built with:** React Native · Expo · JavaScript · React Navigation · AsyncStorage · React Native Paper
 
 ---
 
 ## Why I built it
 
-I wanted to challenge myself to build something practical and interactive from scratch, outside my university coursework. A trading simulation for second-hand games felt like a fun, realistic way to do that. It gives people somewhere to try buying and selling without any real money or risk.
+I wanted to challenge myself to build something practical and interactive from scratch, outside my university coursework. A marketplace for second-hand games felt like a fun, realistic way to do that. It's a safe place to try buying and selling, with no real money involved.
 
 ## Features
 
-- **Buy and sell second-hand games** in a simulated marketplace
-- **Clear, easy navigation** between the app's screens
-- **Reusable components** that keep the interface consistent from screen to screen
-- **A smooth, engaging interface** designed with the user in mind
+**Browse and find deals**
+- **Deals feed:** game listings shown as cards with the title, seller, platform, rating, price, description and cover image
+- **Filters and sorting:** filter by platform (Xbox or PlayStation) or minimum rating, and sort by price from low to high or high to low
+- **Browse by platform:** tap the animated Xbox or PlayStation logo on the home screen to see that platform's games
+- **Full-screen view:** open any listing to see it in detail
 
-## How I built it
+**Sell and save**
+- **Post a game:** a form to list your own game, with its title, your nickname, platform, rating, price, image and description
+- **Favourites:** like a game to save it to your Favourites tab
+- **Manage listings:** remove a listing from the feed
 
-I designed and built the whole app myself, from planning the layout and navigation to writing the core features.
+**Experience**
+- **First-time tutorial:** a short welcome guide that only appears on your first visit
+- **Four-tab navigation:** Launch-Pad, Deals, Favourites and Account, each with its own stack of screens
+- **Account area:** sign-up and login forms that slide open with smooth animations
+- **Animations throughout,** from pulsing logos to gently scaling cards
 
-- **Structure:** I broke the interface into reusable components, so each piece is built once and used wherever it's needed.
-- **Data:** I organised how the app stores and updates its data, so buying and selling actions are shown correctly across screens.
-- **Interface:** I paid close attention to the layout and flow so the app feels smooth to use.
+**Data that sticks**
+- Listings, favourites and settings are saved on the device with AsyncStorage, so they're still there when you reopen the app
+- The app starts with 21 sample listings, so there's always something to browse
+
+## How it's built
+
+| Part | What it does |
+|---|---|
+| `App.js` | Sets up the bottom-tab and stack navigation, and the first-time tutorial |
+| `components/Launchpad.js` | Animated home screen with platform shortcuts and social links |
+| `components/Deals.js` | Deals feed with filtering, sorting and deleting |
+| `components/Gamecard.js`, `MiniGameCard.js` | Reusable listing cards, with like and share buttons |
+| `components/Post.js` | Form for posting a new game |
+| `components/Like.js` | Favourites screen |
+| `components/Xbox.js`, `PlayStation.js` | Platform-specific game lists |
+| `components/Account.js`, `Subscription.js` | Account area, sign-up, login and saved favourites |
+| `components/GameData.js` | Sample game listings |
+| `components/Style.js` | Shared styles for the whole app |
 
 ## What I learned
 
-- How to structure a React Native app with reusable components
-- How to manage data so the app stays accurate as users interact with it
-- How much small interface details affect how an app feels
-- How to debug patiently: tracking down why a function didn't behave as expected taught me more than anything else in the project
+- **Navigation:** combining bottom tabs with stack navigators so each section has its own flow
+- **Reusable components:** building a card once and using it across several screens
+- **State and storage:** keeping the app's state in sync with data saved on the device
+- **Animation:** using React Native's Animated API to make the interface feel alive
+- **Debugging:** working out why a screen didn't refresh or a function didn't behave as expected taught me more than anything else in the project
 
 ## Running it
 
@@ -54,7 +78,10 @@ I designed and built the whole app myself, from planning the layout and navigati
 
 ## Next steps
 
-- [Add any features you'd like to build next, for example user profiles, search and filters, or saving listings.]
+- **Real accounts:** move sign-up and login to a proper back end (such as Firebase) with secure password storage
+- **Shared marketplace:** store listings in an online database so every user sees the same deals
+- **Search:** add a search bar for finding a specific game
+- **Image upload:** let sellers pick a photo from their phone instead of pasting an image link
 
 ---
 
